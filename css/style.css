@@ -60,17 +60,19 @@ button {
 }
 a { touch-action: manipulation; }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
+  hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; /* lange Wörter (z. B. Datenschutzerklärung) trennen statt abschneiden */
   font-family: var(--font-heading);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: .01em;
   color: var(--black);
 }
-h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); }
+h1 { font-size: clamp(1.9rem, 6.5vw, 4.6rem); }
 h2 { font-size: clamp(1.8rem, 3.8vw, 2.8rem); margin-bottom: 1rem; }
 h3 { font-size: 1.45rem; margin-bottom: .4rem; }
 p + p { margin-top: 1rem; }
+p, li, blockquote { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 
 .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
 
