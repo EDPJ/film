@@ -8,14 +8,14 @@ window.SITE_CONTENT = {
   /* ======================= DEUTSCH ======================= */
   de: {
     pages: {
-      home:    { title: "Startseite",  description: "Platzhalter: Unabhängige Filmproduktion für Spiel- und Dokumentarfilme." },
-      films:   { title: "Filme",       description: "Platzhalter: Unsere Spielfilme, Dokumentarfilme und Kurzfilme." },
-      about:   { title: "About Us",    description: "Platzhalter: Über unser Team und unsere Arbeitsweise." },
+      home:    { title: "Startseite",  description: "Platzhalter: Unabhängige Filmproduktion für Lang- und Kurzfilme." },
+      films:   { title: "Filme",       description: "Platzhalter: Unsere Langfilme und Kurzfilme." },
+      about:   { title: "Über uns",    description: "Platzhalter: Über unser Team und unsere Arbeitsweise." },
       imprint: { title: "Impressum",   description: "" },
       privacy: { title: "Datenschutz", description: "" }
     },
     nav: {
-      home: "Startseite", films: "Filme", about: "About Us",
+      home: "Startseite", films: "Filme", about: "Über uns",
       imprint: "Impressum", privacy: "Datenschutz",
       menuOpen: "Menü öffnen", menuClose: "Menü schließen",
       langLabel: "Sprache wechseln zu Englisch", mainNav: "Hauptnavigation",
@@ -24,7 +24,7 @@ window.SITE_CONTENT = {
     home: {
       hero: {
         kicker: "Filmproduktion · Platzhalterstadt",
-        title: "Geschichten, die warm werden",
+        title: "Geschichten, die nachglühen",
         text: "Platzhaltertext: Wir entwickeln und produzieren Filme mit Haltung, Humor und Herz – vom ersten Funken bis zur Premiere.",
         cta: "Unsere Filme"
       },
@@ -48,43 +48,45 @@ window.SITE_CONTENT = {
     },
     films: {
       title: "Filme",
-      intro: "Platzhaltertext: Eine Auswahl unserer Produktionen – von kleinen Kurzfilmen bis zu langen Erzählungen.",
-      filters: { all: "Alle", feature: "Spielfilm", documentary: "Dokumentarfilm", short: "Kurzfilm" },
-      types:   { feature: "Spielfilm", documentary: "Dokumentarfilm", short: "Kurzfilm" },
+      intro: "Platzhaltertext: Eine Auswahl unserer Produktionen – drei Langfilme und zwei Kurzfilme.",
+      /* Dokumentarfilme gibt es im Hintergrund weiter (Typ "documentary"):
+         Sobald unten ein Eintrag mit type: "documentary" steht, erscheint der Filter automatisch. */
+      filters: { all: "Alle", feature: "Langfilm", documentary: "Dokumentarfilm", short: "Kurzfilm" },
+      types:   { feature: "Langfilm", documentary: "Dokumentarfilm", short: "Kurzfilm" },
       empty: "Keine Filme in dieser Kategorie.",
       items: [
-        { title: "Filmtitel Eins",  year: "2025", type: "feature",     genre: "Drama",         logline: "Platzhalter: Eine Familie, ein Sommer und ein Geheimnis, das nicht länger schweigen will." },
-        { title: "Filmtitel Zwei",  year: "2024", type: "documentary", genre: "Dokumentation", logline: "Platzhalter: Ein Porträt über Menschen, die ihren Alltag mit Humor meistern." },
-        { title: "Filmtitel Drei",  year: "2024", type: "short",       genre: "Komödie",       logline: "Platzhalter: Ein Missverständnis wächst sich in fünfzehn Minuten zum Chaos aus." },
-        { title: "Filmtitel Vier",  year: "2023", type: "feature",     genre: "Roadmovie",     logline: "Platzhalter: Zwei Fremde, ein kaputter Bus und eine Reise ohne Ziel." },
-        { title: "Filmtitel Fünf",  year: "2022", type: "documentary", genre: "Gesellschaft",  logline: "Platzhalter: Ein Dorf zwischen Aufbruch und Abschied." },
-        { title: "Filmtitel Sechs", year: "2021", type: "short",       genre: "Experimentell", logline: "Platzhalter: Bilder, Klänge und Erinnerungen in einer einzigen Einstellung." }
+        { title: "Beispielfilm Eins",  year: "2025", type: "feature", genre: "Drama",     logline: "Platzhalter: Eine Familie, ein Sommer und ein Geheimnis, das nicht länger schweigen will." },
+        { title: "Beispielfilm Zwei",  year: "2024", type: "feature", genre: "Roadmovie", logline: "Platzhalter: Zwei Fremde, ein kaputter Bus und eine Reise ohne Ziel." },
+        { title: "Beispielfilm Drei",  year: "2023", type: "feature", genre: "Komödie",   logline: "Platzhalter: Ein Missverständnis wächst sich zum Chaos aus." },
+        { title: "Beispielfilm Vier",  year: "2024", type: "short",   genre: "Komödie",   logline: "Platzhalter: Ein Missverständnis wächst sich in fünfzehn Minuten zum Chaos aus." },
+        { title: "Beispielfilm Fünf",  year: "2021", type: "short",   genre: "Experimentell", logline: "Platzhalter: Bilder, Klänge und Erinnerungen in einer einzigen Einstellung." }
+        /* Beispiel für eine Dokumentation (zusätzlich ein Bild in config.js ergänzen):
+        , { title: "Beispiel-Doku", year: "2022", type: "documentary", genre: "Gesellschaft", logline: "Platzhalter: …" } */
       ]
     },
     about: {
-      title: "About Us",
-      intro: "Platzhaltertext: Wir sind ein kleines, unabhängiges Team aus Produzent:innen, Autor:innen und Filmemacher:innen.",
-      story: {
-        title: "Unsere Geschichte",
-        paragraphs: [
-          "Platzhaltertext: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.",
-          "Platzhaltertext: Donec sed odio dui. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum."
-        ]
-      },
-      values: {
-        title: "Wofür wir stehen",
-        items: [
-          { title: "Haltung",  text: "Platzhaltertext: Wir erzählen Geschichten, die etwas wollen." },
-          { title: "Nähe",     text: "Platzhaltertext: Wir arbeiten auf Augenhöhe mit Menschen vor und hinter der Kamera." },
-          { title: "Handwerk", text: "Platzhaltertext: Wir nehmen uns Zeit für Details, Material und Klang." }
-        ]
+      title: "Über uns",
+      intro: "Platzhaltertext: Wir sind ein kleines, unabhängiges Team aus zwei Filmemacher:innen.",
+      mission: {
+        title: "Mission Statement",
+        text: "Platzhaltertext: Wir erzählen Geschichten mit Haltung, Nähe und Handwerk – Filme, die noch lange nach dem Abspann nachwirken."
       },
       team: {
-        title: "Das Team",
+        title: "Vita",
+        vitaTitle: "Vita",
         members: [
-          { name: "Vorname Nachname", role: "Produktion",     text: "Platzhaltertext: Kurzbiografie in ein bis zwei Sätzen." },
-          { name: "Vorname Nachname", role: "Regie & Buch",   text: "Platzhaltertext: Kurzbiografie in ein bis zwei Sätzen." },
-          { name: "Vorname Nachname", role: "Postproduktion", text: "Platzhaltertext: Kurzbiografie in ein bis zwei Sätzen." }
+          { name: "Leon Nachname", role: "Regie & Buch", text: "Platzhaltertext: Kurzbiografie in ein bis zwei Sätzen.",
+            vita: [
+              { year: "0000", text: "Platzhalter: Ausbildung / Studium" },
+              { year: "0000", text: "Platzhalter: Erster Kurzfilm" },
+              { year: "0000", text: "Platzhalter: Erster Langfilm" }
+            ] },
+          { name: "Franzi Nachname", role: "Produktion", text: "Platzhaltertext: Kurzbiografie in ein bis zwei Sätzen.",
+            vita: [
+              { year: "0000", text: "Platzhalter: Ausbildung / Studium" },
+              { year: "0000", text: "Platzhalter: Erste Produktion" },
+              { year: "0000", text: "Platzhalter: Gründung der Produktionsfirma" }
+            ] }
         ]
       }
     },
@@ -126,14 +128,14 @@ window.SITE_CONTENT = {
   /* ======================= ENGLISH ======================= */
   en: {
     pages: {
-      home:    { title: "Home",           description: "Placeholder: Independent production company for feature and documentary films." },
-      films:   { title: "Films",          description: "Placeholder: Our feature films, documentaries and shorts." },
-      about:   { title: "About Us",       description: "Placeholder: About our team and the way we work." },
+      home:    { title: "Home",           description: "Placeholder: Independent production company for feature films and shorts." },
+      films:   { title: "Films",          description: "Placeholder: Our feature films and shorts." },
+      about:   { title: "About us",       description: "Placeholder: About our team and the way we work." },
       imprint: { title: "Legal Notice",   description: "" },
       privacy: { title: "Privacy Policy", description: "" }
     },
     nav: {
-      home: "Home", films: "Films", about: "About Us",
+      home: "Home", films: "Films", about: "About us",
       imprint: "Legal Notice", privacy: "Privacy Policy",
       menuOpen: "Open menu", menuClose: "Close menu",
       langLabel: "Switch language to German", mainNav: "Main navigation",
@@ -142,7 +144,7 @@ window.SITE_CONTENT = {
     home: {
       hero: {
         kicker: "Film production · Placeholder City",
-        title: "Stories that warm you up",
+        title: "Stories that glow on",
         text: "Placeholder text: We develop and produce films with attitude, humour and heart – from the first spark to the premiere.",
         cta: "Our films"
       },
@@ -166,43 +168,45 @@ window.SITE_CONTENT = {
     },
     films: {
       title: "Films",
-      intro: "Placeholder text: A selection of our productions – from small shorts to long-form storytelling.",
+      intro: "Placeholder text: A selection of our productions – three feature films and two shorts.",
+      /* Documentaries still exist in the background (type "documentary"):
+         as soon as an item with type: "documentary" is added below, its filter appears automatically. */
       filters: { all: "All", feature: "Feature", documentary: "Documentary", short: "Short" },
       types:   { feature: "Feature", documentary: "Documentary", short: "Short" },
       empty: "No films in this category.",
       items: [
-        { title: "Film Title One",   year: "2025", type: "feature",     genre: "Drama",        logline: "Placeholder: A family, a summer and a secret that refuses to stay silent." },
-        { title: "Film Title Two",   year: "2024", type: "documentary", genre: "Documentary",  logline: "Placeholder: A portrait of people who meet everyday life with humour." },
-        { title: "Film Title Three", year: "2024", type: "short",       genre: "Comedy",       logline: "Placeholder: A misunderstanding grows into chaos within fifteen minutes." },
-        { title: "Film Title Four",  year: "2023", type: "feature",     genre: "Road movie",   logline: "Placeholder: Two strangers, a broken-down bus and a journey without a destination." },
-        { title: "Film Title Five",  year: "2022", type: "documentary", genre: "Society",      logline: "Placeholder: A village between new beginnings and farewells." },
-        { title: "Film Title Six",   year: "2021", type: "short",       genre: "Experimental", logline: "Placeholder: Images, sounds and memories in a single shot." }
+        { title: "Sample Film One",   year: "2025", type: "feature", genre: "Drama",      logline: "Placeholder: A family, a summer and a secret that refuses to stay silent." },
+        { title: "Sample Film Two",   year: "2024", type: "feature", genre: "Road movie", logline: "Placeholder: Two strangers, a broken-down bus and a journey without a destination." },
+        { title: "Sample Film Three", year: "2023", type: "feature", genre: "Comedy",     logline: "Placeholder: A misunderstanding grows into chaos." },
+        { title: "Sample Film Four",  year: "2024", type: "short",   genre: "Comedy",     logline: "Placeholder: A misunderstanding grows into chaos within fifteen minutes." },
+        { title: "Sample Film Five",  year: "2021", type: "short",   genre: "Experimental", logline: "Placeholder: Images, sounds and memories in a single shot." }
+        /* Example for a documentary (also add an image in config.js):
+        , { title: "Sample Doc", year: "2022", type: "documentary", genre: "Society", logline: "Placeholder: …" } */
       ]
     },
     about: {
-      title: "About Us",
-      intro: "Placeholder text: We are a small, independent team of producers, writers and filmmakers.",
-      story: {
-        title: "Our story",
-        paragraphs: [
-          "Placeholder text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.",
-          "Placeholder text: Donec sed odio dui. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum."
-        ]
-      },
-      values: {
-        title: "What we stand for",
-        items: [
-          { title: "Attitude",      text: "Placeholder text: We tell stories that want something." },
-          { title: "Closeness",     text: "Placeholder text: We work as equals with people in front of and behind the camera." },
-          { title: "Craftsmanship", text: "Placeholder text: We take time for details, texture and sound." }
-        ]
+      title: "About us",
+      intro: "Placeholder text: We are a small, independent team of two filmmakers.",
+      mission: {
+        title: "Mission statement",
+        text: "Placeholder text: We tell stories with attitude, closeness and craft – films that linger long after the credits."
       },
       team: {
-        title: "The team",
+        title: "Bio",
+        vitaTitle: "Bio",
         members: [
-          { name: "First Last", role: "Production",          text: "Placeholder text: Short bio in one or two sentences." },
-          { name: "First Last", role: "Direction & Writing", text: "Placeholder text: Short bio in one or two sentences." },
-          { name: "First Last", role: "Post-production",     text: "Placeholder text: Short bio in one or two sentences." }
+          { name: "Leon Lastname", role: "Direction & Writing", text: "Placeholder text: Short bio in one or two sentences.",
+            vita: [
+              { year: "0000", text: "Placeholder: Education / studies" },
+              { year: "0000", text: "Placeholder: First short film" },
+              { year: "0000", text: "Placeholder: First feature film" }
+            ] },
+          { name: "Franzi Lastname", role: "Production", text: "Placeholder text: Short bio in one or two sentences.",
+            vita: [
+              { year: "0000", text: "Placeholder: Education / studies" },
+              { year: "0000", text: "Placeholder: First production" },
+              { year: "0000", text: "Placeholder: Founding of the production company" }
+            ] }
         ]
       }
     },

@@ -1,7 +1,7 @@
 /* =========================================================
    SITE CONFIG – Farben, Logos, Schrift, Bilder
    Keine externen Einbindungen, keine Schriftdateien:
-   es werden immer Systemschriften verwendet.
+   es wird Palatino als Systemschrift verwendet.
    Das Stylesheet wird direkt im <head> der HTML-Seiten geladen.
    ========================================================= */
 window.SITE_CONFIG = {
@@ -11,32 +11,38 @@ window.SITE_CONFIG = {
     email: "hallo@example.com"
   },
 
-  /* ---------- Farbpalette (aus dem Moodboard abgeleitet) ---------- */
+  /* ---------- Gestaltung: weiß, schwarz, beige / Leinen ---------- */
   colors: {
-    background:     "#E8E4DC",  // helles Warmgrau (Hintergrund)
-    paper:          "#D6CEB9",  // Kraftpapier-Beige
-    terracotta:     "#BE4B2C",  // Hauptfarbe (Logo, Überschriften, Buttons)
-    terracottaDark: "#8F3419",  // Hover / dunkle Akzente
-    blue:           "#8FA9BD",  // Taubenblau (Akzentflächen)
-    blueDark:       "#5F7C92",
-    ink:            "#33261F",  // Fließtext
-    cream:          "#FBF9F5"   // Text auf dunklen Flächen
+    background: "#FFFFFF",  // Seitenhintergrund (weiß)
+    linen:      "#EFE8D8",  // Leinen (helle Flächen)
+    beige:      "#DCD1B9",  // Beige (Akzentflächen, Linien)
+    black:      "#1B1A18",  // Schwarz (Überschriften, Header-Akzente, Footer)
+    ink:        "#1B1A18",  // Fließtext
+    cream:      "#F6F1E4"   // Text auf schwarzen Flächen
   },
 
-  /* ---------- Schriftarten: nur Systemschriften ----------
-     heading: Handschrift-Look für Überschriften und Navigation.
-              Es wird die erste auf dem Gerät vorhandene Schrift genutzt.
-     body:    neutrale Systemschrift für Fließtext.            */
+  /* ---------- Farben nur für die Projekte (Film-Platzhalter) ---------- */
+  projectColors: {
+    terracotta: "#BE4B2C",
+    terracottaDark: "#8F3419",
+    blue: "#8FA9BD",
+    blueDark: "#5F7C92",
+    paper: "#D6CEB9",
+    light: "#E8E4DC",
+    cream: "#FBF9F5"
+  },
+
+  /* ---------- Schrift: Palatino (Systemschrift, kein Download) ---------- */
   fonts: {
-    heading: "'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', 'Comic Neue', cursive",
-    body:    "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    heading: "Palatino, 'Palatino Linotype', 'Book Antiqua', 'URW Palladio L', P052, serif",
+    body:    "Palatino, 'Palatino Linotype', 'Book Antiqua', 'URW Palladio L', P052, serif"
   },
 
   /* ---------- Logo-Links ---------- */
   logos: {
-    dark:    "assets/logo-terracotta.svg", // für helle Hintergründe (Header)
-    light:   "assets/logo-cream.svg",      // für dunkle/farbige Hintergründe (Footer, Bänder)
-    favicon: "assets/logo-terracotta.svg"
+    dark:    "assets/logo-black.svg",  // für helle Hintergründe (Header)
+    light:   "assets/logo-linen.svg",  // für schwarze Flächen (Footer, Bänder)
+    favicon: "assets/logo-black.svg"
   },
 
   /* ---------- Bilder ----------
@@ -61,29 +67,29 @@ function placeholder(w, h, bg, fg, label) {
           `<path d="M46 96A19 19 0 0 1 84 96Z M60 88a5 5 0 1 0 10 0a5 5 0 1 0-10 0Z"/>` +
         `</g>` +
       `</g>` +
-      `<text x="50%" y="${h - 24}" text-anchor="middle" font-family="sans-serif" font-size="${Math.round(h / 28)}" fill="${fg}" opacity=".6">${label}</text>` +
+      `<text x="50%" y="${h - 24}" text-anchor="middle" font-family="Palatino, serif" font-size="${Math.round(h / 28)}" fill="${fg}" opacity=".6">${label}</text>` +
     `</svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
 (function buildImages() {
   const c = window.SITE_CONFIG.colors;
+  const p = window.SITE_CONFIG.projectColors;
   const P = placeholder;
   window.SITE_CONFIG.images = {
-    hero:  P(1920, 1080, c.terracottaDark, c.cream, "Platzhalter Hero"),
-    about: P(900, 1100,  c.paper,          c.terracotta, "Platzhalter About"),
+    about: P(900, 1100, c.linen, c.black, "Platzhalter Bild"),
+    /* Reihenfolge = Reihenfolge der Filme in content.js (3 Langfilme, 2 Kurzfilme) */
     films: [
-      P(800, 1000, c.blue,       c.cream,          "Platzhalter Film 1"),
-      P(800, 1000, c.paper,      c.terracotta,     "Platzhalter Film 2"),
-      P(800, 1000, c.terracotta, c.cream,          "Platzhalter Film 3"),
-      P(800, 1000, c.blueDark,   c.cream,          "Platzhalter Film 4"),
-      P(800, 1000, c.background, c.terracotta,     "Platzhalter Film 5"),
-      P(800, 1000, c.blue,       c.terracottaDark, "Platzhalter Film 6")
+      P(800, 1000, p.blue,       p.cream,          "Platzhalter Langfilm 1"),
+      P(800, 1000, p.paper,      p.terracotta,     "Platzhalter Langfilm 2"),
+      P(800, 1000, p.terracotta, p.cream,          "Platzhalter Langfilm 3"),
+      P(800, 1000, p.blueDark,   p.cream,          "Platzhalter Kurzfilm 1"),
+      P(800, 1000, p.light,      p.terracotta,     "Platzhalter Kurzfilm 2")
     ],
+    /* Headshots: Leon, Franzi */
     team: [
-      P(600, 800, c.paper,    c.terracotta, "Platzhalter Person 1"),
-      P(600, 800, c.blue,     c.cream,      "Platzhalter Person 2"),
-      P(600, 800, c.blueDark, c.cream,      "Platzhalter Person 3")
+      P(600, 800, c.beige, c.black, "Platzhalter Headshot Leon"),
+      P(600, 800, c.linen, c.black, "Platzhalter Headshot Franzi")
     ]
   };
 })();
@@ -95,16 +101,14 @@ function placeholder(w, h, bg, fg, label) {
   const f = cfg.fonts;
   const root = document.documentElement.style;
 
-  root.setProperty("--background",      c.background);
-  root.setProperty("--paper",           c.paper);
-  root.setProperty("--terracotta",      c.terracotta);
-  root.setProperty("--terracotta-dark", c.terracottaDark);
-  root.setProperty("--blue",            c.blue);
-  root.setProperty("--blue-dark",       c.blueDark);
-  root.setProperty("--ink",             c.ink);
-  root.setProperty("--cream",           c.cream);
-  root.setProperty("--font-heading",    f.heading);
-  root.setProperty("--font-body",       f.body);
+  root.setProperty("--background",   c.background);
+  root.setProperty("--linen",        c.linen);
+  root.setProperty("--beige",        c.beige);
+  root.setProperty("--black",        c.black);
+  root.setProperty("--ink",          c.ink);
+  root.setProperty("--cream",        c.cream);
+  root.setProperty("--font-heading", f.heading);
+  root.setProperty("--font-body",    f.body);
 
   const icon = document.createElement("link");
   icon.rel = "icon";

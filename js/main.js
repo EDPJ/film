@@ -107,16 +107,32 @@
   }
 
   /* ---------- Seiten ---------- */
+  /* Animiertes Logo (inline SVG): drei Linien zeichnen sich, dann gehen die beiden Halbkreise auf */
+  function animatedLogoHtml() {
+    return '' +
+      '<svg class="logo-anim" viewBox="0 0 100 100" role="img" aria-label="' + cfg.brand.name + '">' +
+        '<g class="logo-anim__lines" fill="none" stroke="currentColor" stroke-width="10">' +
+          '<path pathLength="1" d="M8 52V38L24 26V6"/>' +
+          '<path pathLength="1" d="M42 52V38L58 26V6"/>' +
+          '<path pathLength="1" d="M76 52V38L92 26V6"/>' +
+        '</g>' +
+        '<g class="logo-anim__suns" fill="currentColor" fill-rule="evenodd">' +
+          '<path d="M6 96A19 19 0 0 1 44 96Z M20 88a5 5 0 1 0 10 0a5 5 0 1 0-10 0Z"/>' +
+          '<path d="M46 96A19 19 0 0 1 84 96Z M60 88a5 5 0 1 0 10 0a5 5 0 1 0-10 0Z"/>' +
+        '</g>' +
+      '</svg>';
+  }
+
   function homeHtml(t) {
     var h = t.home;
     return '' +
       '<section class="hero">' +
-        '<div class="media hero__media"><img src="' + cfg.images.hero + '" alt=""></div>' +
         '<div class="container hero__content">' +
+          animatedLogoHtml() +
           '<p class="kicker">' + h.hero.kicker + '</p>' +
           '<h1>' + h.hero.title + '</h1>' +
           '<p class="hero__text">' + h.hero.text + '</p>' +
-          '<a class="btn btn--light" href="' + FILES.films + '">' + h.hero.cta + '</a>' +
+          '<a class="btn" href="' + FILES.films + '">' + h.hero.cta + '</a>' +
         '</div>' +
       '</section>' +
 
@@ -129,16 +145,16 @@
         '<div class="media media--arch reveal"><img src="' + cfg.images.about + '" alt=""></div>' +
       '</div></section>' +
 
-      '<section class="band band--terracotta"><div class="container band__inner reveal">' +
+      '<section class="band band--black"><div class="container band__inner reveal">' +
         logoImg(cfg.logos.light, 56) +
         '<blockquote>' + h.quote.text + '</blockquote>' +
         '<p>' + h.quote.cite + '</p>' +
       '</div></section>' +
 
-      '<section class="band band--blue"><div class="container band__inner reveal">' +
+      '<section class="band band--linen"><div class="container band__inner reveal">' +
         '<h2>' + h.contact.title + '</h2>' +
         '<p>' + h.contact.text + '</p>' +
-        '<a class="btn btn--light" style="margin-top:1.5rem" href="mailto:' + cfg.brand.email + '">' + h.contact.cta + '</a>' +
+        '<a class="btn" style="margin-top:1.5rem" href="mailto:' + cfg.brand.email + '">' + h.contact.cta + '</a>' +
       '</div></section>';
   }
 
@@ -164,9 +180,13 @@
   }
 
   function chipsHtml(t) {
-    return ["all", "feature", "documentary", "short"].map(function (k) {
-      return '<button class="chip' + (filter === k ? " is-active" : "") + '" type="button" data-filter="' + k + '">' + t.films.filters[k] + '</button>';
-    }).join("");
+    var present = {};
+    t.films.items.forEach(function (it) { present[it.type] = true; });
+    return ["all", "feature", "documentary", "short"]
+      .filter(function (k) { return k === "all" || present[k]; })
+      .map(function (k) {
+        return '<button class="chip' + (filter === k ? " is-active" : "") + '" type="button" data-filter="' + k + '">' + t.films.filters[k] + '</button>';
+      }).join("");
   }
 
   function filmsHtml(t) {
@@ -183,16 +203,20 @@
 
   function aboutHtml(t) {
     var a = t.about;
-    var values = a.values.items.map(function (v) {
-      return '<div class="value reveal"><h3>' + v.title + '</h3><p>' + v.text + '</p></div>';
-    }).join("");
     var members = a.team.members.map(function (m, i) {
+      var vita = m.vita.map(function (v) {
+        return '<li><span class="vita__year">' + v.year + '</span><span>' + v.text + '</span></li>';
+      }).join("");
       return '' +
-        '<div class="member reveal">' +
-          '<div class="media media--poster"><img src="' + cfg.images.team[i] + '" alt="' + m.name + '" loading="lazy"></div>' +
-          '<h3>' + m.name + '</h3>' +
-          '<p class="member__role">' + m.role + '</p>' +
-          '<p>' + m.text + '</p>' +
+        '<div class="member grid-2 reveal' + (i % 2 ? ' member--flip' : '') + '">' +
+          '<div class="media media--headshot"><img src="' + cfg.images.team[i] + '" alt="' + m.name + '" loading="lazy"></div>' +
+          '<div>' +
+            '<h3>' + m.name + '</h3>' +
+            '<p class="member__role">' + m.role + '</p>' +
+            '<p>' + m.text + '</p>' +
+            '<h4>' + a.team.vitaTitle + '</h4>' +
+            '<ul class="vita">' + vita + '</ul>' +
+          '</div>' +
         '</div>';
     }).join("");
 
@@ -202,19 +226,14 @@
         '<p class="lead">' + a.intro + '</p>' +
       '</div></section>' +
 
-      '<section class="section section--tight"><div class="container grid-2">' +
-        '<div class="reveal"><h2>' + a.story.title + '</h2>' + paragraphs(a.story.paragraphs) + '</div>' +
-        '<div class="media media--arch reveal"><img src="' + cfg.images.about + '" alt=""></div>' +
-      '</div></section>' +
-
-      '<section class="section section--paper"><div class="container">' +
-        '<h2>' + a.values.title + '</h2>' +
-        '<div class="grid-3">' + values + '</div>' +
+      '<section class="band band--black band--mission"><div class="container band__inner reveal">' +
+        '<h2>' + a.mission.title + '</h2>' +
+        '<blockquote>' + a.mission.text + '</blockquote>' +
       '</div></section>' +
 
       '<section class="section"><div class="container">' +
         '<h2>' + a.team.title + '</h2>' +
-        '<div class="grid-3">' + members + '</div>' +
+        '<div class="members">' + members + '</div>' +
       '</div></section>';
   }
 
